@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-slate-950 text-slate-100 antialiased; }
+  button:not(:disabled) { @apply cursor-pointer; }
+  button:disabled { @apply opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-300; }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5; }
+  .field { @apply flex min-w-0 flex-col gap-1 text-sm font-medium text-slate-200; }
+  .field :is(input, select, textarea) { @apply w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100; }
+  .primary { @apply rounded-lg bg-teal-300 px-4 py-2 text-sm font-semibold text-slate-950 enabled:hover:bg-teal-200; }
+  .secondary { @apply rounded-lg border border-slate-700 px-3 py-2 text-sm enabled:hover:bg-slate-800; }
+}
